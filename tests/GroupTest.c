@@ -3,6 +3,8 @@
  * Copyright (C) 2026 Christopher Bazley
  */
 
+#undef NDEBUG
+
 /* ISO library headers */
 #include <limits.h>
 #include <stdio.h>
