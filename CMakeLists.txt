@@ -9,7 +9,7 @@ option(WARNINGS_AS_ERRORS "Treat compiler warnings as errors" OFF)
 
 include(FetchContent)
 
-FetchContent_Declare(CBUtil GIT_REPOSITORY https://github.com/chrisbazley/CBUtilLib.git GIT_TAG main)
+FetchContent_Declare(CBUtil GIT_REPOSITORY https://github.com/chrisbazley/CBUtilLib.git GIT_TAG 69d5b1e2c53c63c2054175c48a5beb4c264d8982)
 
 include(CTest)
 
@@ -54,9 +54,9 @@ if(CMAKE_C_COMPILER_ID STREQUAL "SDCC")
     add_compile_options(--std-c99 --max-allocs-per-node 100
         "SHELL:--disable-warning 110" "SHELL:--disable-warning 126")
     if(BUILD_TESTING)
-        add_compile_options("-Wp-include,${cbutil_SOURCE_DIR}/tests/sdcc/compat.h")
-        target_compile_options(CBUtil PRIVATE
-            "-Wp-include,${cbutil_SOURCE_DIR}/tests/sdcc/compat.h")
+        include_directories(BEFORE "${cbutil_SOURCE_DIR}/tests/sdcc")
+        target_include_directories(CBUtil BEFORE PRIVATE
+            "${cbutil_SOURCE_DIR}/tests/sdcc")
     endif()
 endif()
 
